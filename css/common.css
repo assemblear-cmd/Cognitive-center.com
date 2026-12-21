@@ -564,7 +564,8 @@ nav a:not(.active-link):hover {
 
     .site-footer .footer-nav {
         flex-direction: row;
+        flex-wrap: wrap;
         align-items: flex-start;
-        gap: 40px;
+        gap: 24px 40px;
     }
 }
