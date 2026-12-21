@@ -1,8 +1,17 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<link rel="canonical" href="https://cognitive-center.com/brain3d_ru.html">
 <meta charset="UTF-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Z6DM3MMBNL"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());
+gtag('config','G-Z6DM3MMBNL',{content_group:'basics',content_language:'ru',allow_google_signals:false,allow_ad_personalization_signals:false});
+</script>
+<script src="js/analytics.js" defer></script>
+<link rel="canonical" href="https://cognitive-center.com/brain3d_ru.html">
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>3D-атлас мозга — Центр когнитивных исследований</title>
 <meta name="description" content="Интерактивный трёхмерный атлас головного мозга: кора, лимбическая система, базальные ядра, промежуточный мозг, ствол и мозжечок. Вращайте модель, выбирайте структуры и читайте об их функциях.">
@@ -11,6 +20,12 @@
 <meta property="og:title" content="3D-атлас мозга" />
 <meta property="og:description" content="Интерактивный трёхмерный атлас головного мозга: 25 структур, их функции и роль в познании." />
 <meta property="og:type" content="website" />
+<meta property="og:site_name" content="Центр когнитивных исследований" />
+<meta property="og:locale" content="ru_RU" />
+<meta property="og:image" content="https://cognitive-center.com/images/og-default-ru.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
 
 <link rel="stylesheet" href="css/common.css">
 <style>
@@ -679,6 +694,7 @@
     }
 }
 </style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://cognitive-center.com/#organization","name":"Cognitive Research Center","alternateName":["CRC","Центр когнитивных исследований","ЦКИ","Centro de Investigación Cognitiva"],"url":"https://cognitive-center.com/","logo":{"@type":"ImageObject","url":"https://cognitive-center.com/images/tild3633-3838-4263-b033-616238336237__i.jpg","width":434,"height":320}},{"@type":"WebSite","@id":"https://cognitive-center.com/#website","url":"https://cognitive-center.com/","name":"Cognitive Research Center","alternateName":["CRC","ЦКИ"],"inLanguage":["en","ru","es"],"publisher":{"@id":"https://cognitive-center.com/#organization"}},{"@type":"WebPage","@id":"https://cognitive-center.com/brain3d_ru.html#webpage","url":"https://cognitive-center.com/brain3d_ru.html","name":"3D-атлас мозга","inLanguage":"ru","isPartOf":{"@id":"https://cognitive-center.com/#website"},"description":"Интерактивный трёхмерный атлас головного мозга: кора, лимбическая система, базальные ядра, промежуточный мозг, ствол и мозжечок. Вращайте модель, выбирайте структуры и читайте об их функциях.","breadcrumb":{"@id":"https://cognitive-center.com/brain3d_ru.html#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://cognitive-center.com/brain3d_ru.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://cognitive-center.com/ru.html"},{"@type":"ListItem","position":2,"name":"База","item":"https://cognitive-center.com/baza.html"},{"@type":"ListItem","position":3,"name":"3D-атлас мозга","item":"https://cognitive-center.com/brain3d_ru.html"}]}]}</script>
 </head>
 <body>
 <header class="site-header">
@@ -2295,6 +2311,7 @@ function groupOf(sid) {
 
 function selectStructure(sid, skipHash) {
     if (!STRUCTURES[sid]) return;
+    if (!skipHash && typeof window.gtag === 'function') window.gtag('event', 'select_content', { content_type: 'brain_structure', content_id: sid });
     state.selected = sid;
     state.selectedGroup = null;
     const info = STRUCTURES[sid];
@@ -2309,6 +2326,7 @@ function selectStructure(sid, skipHash) {
 
 function selectGroup(gid, skipHash) {
     if (!GROUPS[gid]) return;
+    if (!skipHash && typeof window.gtag === 'function') window.gtag('event', 'select_content', { content_type: 'brain_group', content_id: gid });
     state.selected = null;
     state.selectedGroup = gid;
     const deepGroup = GROUPS[gid].children.every(function (sid) { return STRUCTURES[sid].deep; });
@@ -2573,6 +2591,5 @@ function boot() {
 requestAnimationFrame(function () { setTimeout(boot, 20); });
 </script>
 
-<script type="text/javascript">setTimeout(function(){(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)})(window,document,'script','https://www.google-analytics.com/analytics.js','ga');ga('create','G-Z6DM3MMBNL','auto');ga('send','pageview');},2000);</script>
 </body>
 </html>
